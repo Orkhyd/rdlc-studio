@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>rdlc-studio</AssemblyName>
+    <RootNamespace>RdlcStudio.Cli</RootNamespace>
+    <TieredPGO>true</TieredPGO>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\engine\RdlcStudio.Engine.csproj" />
+  </ItemGroup>
+</Project>

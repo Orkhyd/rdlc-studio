@@ -1,0 +1,196 @@
+{
+  "name": "rdlc-studio",
+  "displayName": "RDLC Studio",
+  "description": "Design Business Central / NAV RDLC layouts visually, with a live preview from the real RDLC engine. No BC environment, no deployment.",
+  "version": "0.1.11",
+  "publisher": "rdlc-studio",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "rdlc",
+    "rdl",
+    "business central",
+    "nav",
+    "report"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "rdlcStudio.designer",
+        "displayName": "RDLC Designer",
+        "selector": [
+          {
+            "filenamePattern": "*.rdlc"
+          },
+          {
+            "filenamePattern": "*.rdl"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rdlcStudio.openDesigner",
+        "title": "Open in RDLC Designer",
+        "category": "RDLC",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "rdlcStudio.showXml",
+        "title": "Show XML",
+        "category": "RDLC",
+        "icon": "$(code)"
+      },
+      {
+        "command": "rdlcStudio.exportPdf",
+        "title": "Export PDF",
+        "category": "RDLC"
+      },
+      {
+        "command": "rdlcStudio.refreshPreview",
+        "title": "Refresh Preview",
+        "category": "RDLC",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rdlcStudio.editData",
+        "title": "Edit Sample Data",
+        "category": "RDLC"
+      },
+      {
+        "command": "rdlcStudio.setupAgents",
+        "title": "Let AI Agents Render Layouts (MCP)",
+        "category": "RDLC"
+      },
+      {
+        "command": "rdlcStudio.showLog",
+        "title": "Show Engine Log",
+        "category": "RDLC"
+      },
+      {
+        "command": "rdlcStudio.newFromPdf",
+        "title": "New Layout from a PDF…",
+        "category": "RDLC",
+        "icon": "$(file-pdf)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "rdlcStudio.openDesigner",
+          "when": "resourceExtname =~ /^\\.rdlc?$/i && activeEditor == workbench.editors.files.textFileEditor",
+          "group": "navigation"
+        },
+        {
+          "command": "rdlcStudio.showXml",
+          "when": "activeCustomEditorId == rdlcStudio.designer",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "rdlcStudio.openDesigner",
+          "when": "resourceExtname =~ /^\\.rdlc?$/i",
+          "group": "navigation"
+        },
+        {
+          "command": "rdlcStudio.newFromPdf",
+          "when": "resourceExtname =~ /^\\.pdf$/i",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "rdlcStudio.showXml",
+          "when": "activeCustomEditorId == rdlcStudio.designer"
+        },
+        {
+          "command": "rdlcStudio.exportPdf",
+          "when": "activeCustomEditorId == rdlcStudio.designer"
+        },
+        {
+          "command": "rdlcStudio.refreshPreview",
+          "when": "activeCustomEditorId == rdlcStudio.designer"
+        },
+        {
+          "command": "rdlcStudio.editData",
+          "when": "activeCustomEditorId == rdlcStudio.designer"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "rdlcStudio.refreshPreview",
+        "key": "f5",
+        "when": "activeCustomEditorId == rdlcStudio.designer && !inDebugMode"
+      }
+    ],
+    "configuration": {
+      "title": "RDLC Studio",
+      "properties": {
+        "rdlcStudio.saveAfterEdit": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Save the layout after each change made in the designer, so builds and AI agents see it at once. Turn off to save yourself with `Ctrl+S`."
+        },
+        "rdlcStudio.sampleLines": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 200,
+          "description": "Detail lines in generated sample data."
+        },
+        "rdlcStudio.sampleDocuments": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Documents in generated sample data (customers of a statement, invoices of a batch), each with its own lines."
+        },
+        "rdlcStudio.culture": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Culture used to render the preview, such as `fr-FR`. Empty uses the report's own language."
+        },
+        "rdlcStudio.aiCommand": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Command that receives the context of **Ask AI** (the selected items' XML, line numbers and engine messages) as its argument. Empty copies it to the clipboard."
+        },
+        "rdlcStudio.enginePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path of another `rdlc-studio` engine (`.exe` or `.dll`). Empty uses the one shipped with the extension."
+        }
+      }
+    },
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "rdlcStudio.mcp",
+        "label": "RDLC Studio"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "~1.101.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>RdlcStudio.Engine</AssemblyName>
+    <RootNamespace>RdlcStudio.Engine</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Docnet.Core" Version="2.6.0" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    <PackageReference Include="ReportViewerCore.NETCore" Version="15.1.33" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\data\RdlcStudio.Data.csproj" />
+  </ItemGroup>
+</Project>

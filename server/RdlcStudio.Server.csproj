@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>RdlcStudio.Server</AssemblyName>
+    <RootNamespace>RdlcStudio.Server</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\engine\RdlcStudio.Engine.csproj" />
+  </ItemGroup>
+</Project>

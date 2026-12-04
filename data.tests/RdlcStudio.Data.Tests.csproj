@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>RdlcStudio.Data.Tests</AssemblyName>
+    <RootNamespace>RdlcStudio.Data.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\data\RdlcStudio.Data.csproj" />
+  </ItemGroup>
+</Project>

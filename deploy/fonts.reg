@@ -1,0 +1,20 @@
+REGEDIT4
+
+[HKEY_CURRENT_USER\Software\Wine\Fonts\Replacements]
+"Segoe UI"="Liberation Sans"
+"Segoe UI Semibold"="Liberation Sans"
+"Segoe UI Light"="Liberation Sans"
+"Segoe UI Symbol"="DejaVu Sans"
+"Arial"="Liberation Sans"
+"Arial Narrow"="Liberation Sans Narrow"
+"Helvetica"="Liberation Sans"
+"Calibri"="Liberation Sans"
+"Tahoma"="DejaVu Sans"
+"Verdana"="DejaVu Sans"
+"Microsoft Sans Serif"="Liberation Sans"
+"MS Sans Serif"="Liberation Sans"
+"Times New Roman"="Liberation Serif"
+"Cambria"="Liberation Serif"
+"Georgia"="Liberation Serif"
+"Courier New"="Liberation Mono"
+"Consolas"="Liberation Mono"

@@ -1,0 +1,12 @@
+src/**
+tsconfig.json
+node_modules/**
+out/**/*.map
+engine/*.pdb
+media/index.html
+.vscode/**
+*.vsix
+# PDFium (PDF pictures for rdlc_compare and rdlc_trace_pdf): Windows x64 only, like the rest of the engine
+engine/runtimes/linux*/**
+engine/runtimes/osx*/**
+engine/runtimes/win-x86/**

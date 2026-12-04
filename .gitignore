@@ -1,0 +1,16 @@
+bin/
+obj/
+node_modules/
+*.vsix
+vscode/engine/
+vscode/media/
+server/wwwroot/
+.vs/
+*.user
+.env
+.env.*
+!.env.example
+.mcp.json
+agent-run*/
+*.log
+/out/
